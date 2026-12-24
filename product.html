@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Sangita Snacks — mh22.in</title>
+  <meta name="description" content="View pack sizes, price, and description for Sangita Snacks tea powder and Maharashtrian farasan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="shop">
+  <div id="site-header-slot"></div>
+
+  <main>
+    <section class="section-tight">
+      <div class="container">
+        <div class="breadcrumbs" id="product-breadcrumbs" style="margin-bottom:22px;">
+          <a href="index.html">Home</a> &rsaquo; <a href="shop.html">Shop</a>
+        </div>
+        <div id="product-detail-root"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">You May Also Like</span>
+            <h2 class="section-title">More from Sangita Snacks</h2>
+          </div>
+          <a href="shop.html" class="btn btn-secondary">All Products &rarr;</a>
+        </div>
+        <div class="product-grid" id="related-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="data/catalog.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/shop.js"></script>
+  <script>
+    (function () {
+      const esc = window.SangitaUI.escapeHtml;
+      const products = (window.STORE_CONFIG && window.STORE_CONFIG.products) || [];
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      const product = products.find((p) => p.id === id) || products[0];
+      const root = document.getElementById("product-detail-root");
+      const crumbs = document.getElementById("product-breadcrumbs");
+
+      if (!product) {
+        root.innerHTML = `<div class="empty-state"><h3>Product not found</h3><p>This item could not be found in our catalog.</p><a href="shop.html" class="btn btn-primary">Back to Shop</a></div>`;
+        return;
+      }
+
+      document.title = `${product.name} | Sangita Snacks — mh22.in`;
+      const catLabel = product.category === "tea" ? "Tea Powder" : "Maharashtrian Farasan";
+      crumbs.innerHTML = `<a href="index.html">Home</a> &rsaquo; <a href="shop.html?category=${encodeURIComponent(product.category)}">${esc(catLabel)}</a> &rsaquo; ${esc(product.name)}`;
+
+      let selectedVariant = (product.variants && product.variants[0]) || { size: "250 g", price: 0 };
+      let qty = 1;
+
+      const variantsHtml = (product.variants || [])
+        .map(
+          (v, idx) =>
+            `<button type="button" class="variant-btn ${idx === 0 ? "active" : ""}" style="padding:8px 16px;font-size:14px;" data-size="${esc(v.size)}" data-price="${Number(v.price) || 0}">${esc(v.size)} &mdash; ${window.SangitaCart.formatINR(v.price)}</button>`
+        )
+        .join("");
+
+      root.innerHTML = `
+        <div class="detail-grid">
+          <div class="detail-img-box">
+            <img src="${esc(product.image)}" alt="${esc(product.name)}">
+          </div>
+          <div class="detail-info">
+            <div class="product-meta">${esc(catLabel)}${product.marathiHint ? ` &bull; ${esc(product.marathiHint)}` : ""}</div>
+            <h1>${esc(product.name)}</h1>
+            <div class="detail-price" id="detail-price">${window.SangitaCart.formatINR(selectedVariant.price)}</div>
+            <p class="detail-desc">${esc(product.description || product.shortDescription)}</p>
+
+            <div style="margin-bottom:18px;">
+              <span class="field-label">Select Pack Size</span>
+              <div class="variant-row" id="detail-variants">${variantsHtml}</div>
+            </div>
+
+            <div style="margin-bottom:6px;">
+              <span class="field-label">Quantity</span>
+              <div class="qty-control">
+                <button type="button" id="qty-dec" aria-label="Decrease quantity">&minus;</button>
+                <span id="qty-val">1</span>
+                <button type="button" id="qty-inc" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+
+            <div class="detail-actions">
+              ${
+                product.inStock
+                  ? `<button type="button" class="btn btn-primary" id="detail-add-btn">Add to Cart</button>
+                     <a href="#" class="btn btn-whatsapp" id="detail-wa-btn" target="_blank" rel="noopener noreferrer">Enquire / Order on WhatsApp</a>`
+                  : `<span class="out-of-stock-pill">Currently Out of Stock</span>`
+              }
+            </div>
+
+            <div class="info-callout neutral">
+              Orders are confirmed on WhatsApp before payment or dispatch. Online payment (PhonePe) is not active yet.
+            </div>
+
+            <div class="detail-specs">
+              <div class="spec-row">
+                <strong>Ingredients &amp; Allergen Note</strong>
+                <span>${esc(product.ingredientsPlaceholder || "[Update ingredient details in data/catalog.js]")}</span>
+              </div>
+              <div class="spec-row">
+                <strong>Shelf Life &amp; Storage</strong>
+                <span>${esc(product.shelfLifePlaceholder || "[Update shelf life in data/catalog.js]")} &bull; Store in a cool, dry, airtight container.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const priceEl = document.getElementById("detail-price");
+      const waBtn = document.getElementById("detail-wa-btn");
+      const qtyVal = document.getElementById("qty-val");
+
+      function updateWaLink() {
+        if (!waBtn) return;
+        const msg = `Hello ${window.STORE_CONFIG.brandName},\nI am interested in:\n- ${product.name} (${selectedVariant.size}) × ${qty} = ${window.SangitaCart.formatINR(selectedVariant.price * qty)}\nPlease confirm availability and delivery details.`;
+        waBtn.href = window.SangitaCart.buildWhatsAppUrl(msg);
+      }
+
+      document.querySelectorAll("#detail-variants .variant-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#detail-variants .variant-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedVariant = { size: btn.dataset.size, price: Number(btn.dataset.price) || 0 };
+          priceEl.textContent = window.SangitaCart.formatINR(selectedVariant.price);
+          updateWaLink();
+        });
+      });
+
+      document.getElementById("qty-dec").addEventListener("click", () => {
+        if (qty > 1) {
+          qty -= 1;
+          qtyVal.textContent = String(qty);
+          updateWaLink();
+        }
+      });
+
+      document.getElementById("qty-inc").addEventListener("click", () => {
+        if (qty < 99) {
+          qty += 1;
+          qtyVal.textContent = String(qty);
+          updateWaLink();
+        }
+      });
+
+      const addBtn = document.getElementById("detail-add-btn");
+      if (addBtn) {
+        addBtn.addEventListener("click", () => {
+          window.SangitaCart.addItem(product.id, selectedVariant.size, qty);
+          window.SangitaUI.openDrawer();
+        });
+      }
+
+      updateWaLink();
+
+      const related = products.filter((p) => p.id !== product.id).slice(0, 3);
+      window.SangitaShop.renderProductGrid("related-grid", related);
+    })();
+  </script>
+</body>
+</html>

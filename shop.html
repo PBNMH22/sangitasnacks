@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Tea Powder &amp; Farasan | Sangita Snacks — mh22.in</title>
+  <meta name="description" content="Browse all Tea Powder and Maharashtrian Farasan packs from Sangita Snacks at mh22.in.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="shop">
+  <div id="site-header-slot"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Home</a> &rsaquo; Shop</div>
+        <h1>All Tea Powder &amp; Farasan</h1>
+        <p>Select a category or search below, pick your pack size, and add items to your cart to place an order on WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="toolbar">
+          <div class="filter-pills" id="category-pills" role="tablist" aria-label="Filter products by category">
+            <button type="button" class="pill active" data-category="all">All Products</button>
+            <button type="button" class="pill" data-category="tea">Tea Powder</button>
+            <button type="button" class="pill" data-category="farasan">Maharashtrian Farasan</button>
+          </div>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="product-search" placeholder="Search chai, bhakarwadi, chakli..." aria-label="Search products">
+          </div>
+        </div>
+
+        <p id="results-count" style="font-size:13.5px;color:var(--text-light);margin:-12px 0 20px;"></p>
+
+        <div class="product-grid" id="shop-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+
+  <script src="data/catalog.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/shop.js"></script>
+  <script>
+    (function () {
+      const products = (window.STORE_CONFIG && window.STORE_CONFIG.products) || [];
+      const params = new URLSearchParams(window.location.search);
+      let activeCategory = params.get("category") || "all";
+      if (!["all", "tea", "farasan"].includes(activeCategory)) activeCategory = "all";
+
+      const pills = document.querySelectorAll("#category-pills .pill");
+      const searchInput = document.getElementById("product-search");
+      const countEl = document.getElementById("results-count");
+
+      function updateView() {
+        pills.forEach((p) => p.classList.toggle("active", p.dataset.category === activeCategory));
+        const q = (searchInput.value || "").trim().toLowerCase();
+
+        const filtered = products.filter((p) => {
+          const catMatch = activeCategory === "all" || p.category === activeCategory;
+          if (!catMatch) return false;
+          if (!q) return true;
+          const hay = [p.name, p.marathiHint, p.shortDescription, p.description, p.badge]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(q);
+        });
+
+        countEl.textContent = `Showing ${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
+        window.SangitaShop.renderProductGrid("shop-grid", filtered);
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          activeCategory = pill.dataset.category;
+          const url = new URL(window.location.href);
+          if (activeCategory === "all") url.searchParams.delete("category");
+          else url.searchParams.set("category", activeCategory);
+          window.history.replaceState({}, "", url.toString());
+          updateView();
+        });
+      });
+
+      searchInput.addEventListener("input", updateView);
+      updateView();
+    })();
+  </script>
+</body>
+</html>
