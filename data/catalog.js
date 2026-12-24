@@ -25,15 +25,15 @@ window.STORE_CONFIG = {
   // Replace these placeholders with your real business details before launch.
   contact: {
     // Digits only with country code (India = 91). Example: "919876543210"
-    whatsappNumber: "91XXXXXXXXXX",
-    phoneDisplay: "+91 XXXXX XXXXX",
-    email: "orders@mh22.in",
-    addressLine1: "[Shop / House No., Street Name]",
-    addressLine2: "[Area, City, Maharashtra - PIN Code]",
-    businessHours: "[Mon – Sat: 9:00 AM – 8:00 PM | Sun: Closed]",
+    whatsappNumber: "+919860141699",
+    phoneDisplay: "+91 9860141699",
+    email: "deepakdhage@mh22.in",
+    addressLine1: "Pimpalgaon Thombare",
+    addressLine2: "Parbhani, Maharashtra - 431521",
+    businessHours: "Mon – Sat: 9:00 AM – 8:00 PM | Sun: Closed",
     // Leave blank "" to hide from footer until ready, or replace placeholder.
-    fssaiNumber: "[FSSAI License No. — Update Before Launch]",
-    gstNumber: "", // Optional: e.g. "27XXXXX0000X1Z5"
+    fssaiNumber: "21526046003094",
+    gstNumber: "", // Optional: e.g. ""
     instagramUrl: "", // Optional: e.g. "https://instagram.com/yourhandle"
   },
 
