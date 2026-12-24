@@ -25,7 +25,7 @@ window.STORE_CONFIG = {
   // Replace these placeholders with your real business details before launch.
   contact: {
     // Digits only with country code (India = 91). Example: "919876543210"
-    whatsappNumber: "+919860141699",
+    whatsappNumber: "919860141699",
     phoneDisplay: "+91 9860141699",
     email: "deepakdhage@mh22.in",
     addressLine1: "Pimpalgaon Thombare",
@@ -107,9 +107,9 @@ window.STORE_CONFIG = {
       ingredientsPlaceholder: "[Update exact blend/origin details — e.g. 100% CTC Black Tea]",
       shelfLifePlaceholder: "[Update shelf life — e.g. 12 months from packaging]",
       variants: [
-        { size: "250 g", price: 110 },
-        { size: "500 g", price: 210 },
-        { size: "1 kg", price: 400 },
+        { size: "250 g", price: 59 },
+        { size: "500 g", price: 79 },
+        { size: "1 kg", price: 99 },
       ],
     },
     {
@@ -128,9 +128,9 @@ window.STORE_CONFIG = {
       ingredientsPlaceholder: "[Update exact spice blend & tea composition]",
       shelfLifePlaceholder: "[Update shelf life — e.g. 9–12 months from packaging]",
       variants: [
-        { size: "250 g", price: 145 },
-        { size: "500 g", price: 280 },
-        { size: "1 kg", price: 540 },
+        { size: "250 g", price: 59 },
+        { size: "500 g", price: 79 },
+        { size: "1 kg", price: 99 },
       ],
     },
     // ===================== MAHARASHTRIAN FARASAN =====================
@@ -150,9 +150,9 @@ window.STORE_CONFIG = {
       ingredientsPlaceholder: "[Update exact ingredients, oil used & allergen info]",
       shelfLifePlaceholder: "[Update shelf life — e.g. 2–3 months in sealed pack]",
       variants: [
-        { size: "250 g", price: 95 },
-        { size: "500 g", price: 180 },
-        { size: "1 kg", price: 350 },
+        { size: "250 g", price: 59 },
+        { size: "500 g", price: 79 },
+        { size: "1 kg", price: 99 },
       ],
     },
     {
@@ -171,9 +171,9 @@ window.STORE_CONFIG = {
       ingredientsPlaceholder: "[Update exact ingredients, oil used & allergen info]",
       shelfLifePlaceholder: "[Update shelf life — e.g. 2–3 months in sealed pack]",
       variants: [
-        { size: "250 g", price: 115 },
-        { size: "500 g", price: 220 },
-        { size: "1 kg", price: 420 },
+        { size: "250 g", price: 59 },
+        { size: "500 g", price: 79 },
+        { size: "1 kg", price: 99 },
       ],
     },
     {
@@ -192,9 +192,9 @@ window.STORE_CONFIG = {
       ingredientsPlaceholder: "[Update exact flour mix, oil used & allergen info]",
       shelfLifePlaceholder: "[Update shelf life — e.g. 30–60 days in airtight pack]",
       variants: [
-        { size: "250 g", price: 125 },
-        { size: "500 g", price: 240 },
-        { size: "1 kg", price: 460 },
+        { size: "250 g", price: 59 },
+        { size: "500 g", price: 79 },
+        { size: "1 kg", price: 99 },
       ],
     },
     {
@@ -213,9 +213,9 @@ window.STORE_CONFIG = {
       ingredientsPlaceholder: "[Update exact ingredients, oil used & allergen info]",
       shelfLifePlaceholder: "[Update shelf life — e.g. 2–3 months in sealed pack]",
       variants: [
-        { size: "250 g", price: 90 },
-        { size: "500 g", price: 170 },
-        { size: "1 kg", price: 330 },
+        { size: "250 g", price: 59 },
+        { size: "500 g", price: 79 },
+        { size: "1 kg", price: 99 },
       ],
     },
     /*
@@ -237,9 +237,9 @@ window.STORE_CONFIG = {
      *   ingredientsPlaceholder: "[Update exact ingredients & allergen info]",
      *   shelfLifePlaceholder: "[Update shelf life]",
      *   variants: [
-     *     { size: "250 g", price: 90 },
-     *     { size: "500 g", price: 170 },
-     *     { size: "1 kg", price: 330 },
+     *     { size: "250 g", price: 59 },
+     *     { size: "500 g", price: 79 },
+     *     { size: "1 kg", price: 99 },
      *   ],
      * },
      */
